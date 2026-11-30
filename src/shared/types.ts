@@ -4,6 +4,8 @@ export type GlassStock = { id: string; name: string; color: string; texture: Tex
 export type Shard = { id: string; stockId: string; x: number; y: number; rotation: number; shape: 'triangle' | 'diamond' | 'square'; };
 export type LeadJoint = { id: string; a: string; b: string; style: 'H came' | 'foil'; };
 export type LightState = { azimuth: number; elevation: number; intensity: number; room: 'chapel' | 'studio' | 'atrium' };
+export type FurnitureKind = 'table' | 'chair' | 'vase';
+export type FurnitureItem = { id: string; kind: FurnitureKind; x: number; y: number; scaleX: number; scaleY: number };
 export type Observation = {
   id: string;
   name: string;
@@ -13,8 +15,9 @@ export type Observation = {
   glass?: GlassStock[];
   shards?: Shard[];
   leads?: LeadJoint[];
+  furniture?: FurnitureItem[];
 };
-export type AtelierDocument = { title: string; glass: GlassStock[]; shards: Shard[]; leads: LeadJoint[]; light: LightState; observations: Observation[]; activeModule: ModuleKey; selectedShard: string | null; };
+export type AtelierDocument = { title: string; glass: GlassStock[]; shards: Shard[]; leads: LeadJoint[]; light: LightState; furniture: FurnitureItem[]; observations: Observation[]; activeModule: ModuleKey; selectedShard: string | null; selectedFurniture: string | null; };
 export type AtelierAction =
   | { type: 'select-module'; module: ModuleKey }
   | { type: 'place-shard'; stockId: string }
@@ -24,6 +27,11 @@ export type AtelierAction =
   | { type: 'connect-nearest' }
   | { type: 'toggle-lead-style'; leadId: string }
   | { type: 'set-light'; patch: Partial<LightState> }
+  | { type: 'add-furniture'; kind: FurnitureKind }
+  | { type: 'move-furniture'; furnitureId: string; x: number; y: number }
+  | { type: 'reshape-furniture'; furnitureId: string; scaleX: number; scaleY: number }
+  | { type: 'remove-furniture'; furnitureId: string }
+  | { type: 'select-furniture'; furnitureId: string | null }
   | { type: 'save-observation'; name: string }
   | { type: 'restore-observation'; observationId: string }
   | { type: 'rename-work'; title: string };

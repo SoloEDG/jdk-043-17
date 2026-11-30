@@ -23,5 +23,10 @@ export const initialDocument: AtelierDocument = {
     { id: 'l3', a: 's4', b: 's5', style: 'H came' },
   ],
   light: { azimuth: 228, elevation: 34, intensity: .82, room: 'chapel' },
-  observations: [], activeModule: 'layout', selectedShard: null,
+  furniture: [
+    { id: 'f1', kind: 'table', x: 138, y: 178, scaleX: 1, scaleY: 1 },
+    { id: 'f2', kind: 'chair', x: 54, y: 194, scaleX: 1, scaleY: 1 },
+    { id: 'f3', kind: 'vase', x: 90, y: 183, scaleX: 1, scaleY: 1 },
+  ],
+  observations: [], activeModule: 'layout', selectedShard: null, selectedFurniture: null,
 };
